@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeAI | Smart Resume Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Resume<span>AI.</span></div>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#analyzer">Analyzer</a>
+        <a href="#results">Dashboard</a>
+    </div>
+    <div class="nav-badge">✦ Smart Career Tool</div>
+</nav>
+
+<main id="home">
+
+    <section class="hero">
+        <div class="hero-tag">✦ YOUR PERSONAL CAREER ASSISTANT</div>
+
+        <h1>
+            Build a Resume That
+            <span>Gets Noticed.</span>
+        </h1>
+
+        <p>
+            Analyze your resume, discover missing skills and
+            understand how well your profile matches your dream job.
+        </p>
+
+        <a href="#analyzer" class="hero-btn">Start Analyzing →</a>
+    </section>
+
+    <section class="analyzer" id="analyzer">
+
+        <div class="section-heading">
+            <span>RESUME ANALYSIS</span>
+            <h2>Let's Analyze Your Resume</h2>
+            <p>Upload your PDF and paste your target job description.</p>
+        </div>
+
+        <form id="analyzeForm">
+
+            <div class="upload-box">
+                <div class="upload-icon">↑</div>
+                <h3>Upload Your Resume</h3>
+                <p>Select your resume in PDF format.</p>
+
+                <input
+                    type="file"
+                    id="resume"
+                    accept=".pdf,application/pdf"
+                    required
+                >
+
+                <label for="resume" class="upload-button">
+                    Choose PDF File
+                </label>
+
+                <p id="fileName">No file selected</p>
+            </div>
+
+            <div class="job-box">
+                <label for="jobDescription">
+                    Target Job Description
+                </label>
+
+                <textarea
+                    id="jobDescription"
+                    placeholder="Paste the complete job description here..."
+                    required
+                ></textarea>
+
+                <button type="submit" id="analyzeBtn">
+                    ✦ Analyze My Resume
+                </button>
+
+                <p id="message"></p>
+            </div>
+
+        </form>
+    </section>
+
+    <section class="results hidden" id="results">
+
+        <div class="section-heading">
+            <span>YOUR ANALYSIS REPORT</span>
+            <h2>Resume Analysis Dashboard</h2>
+            <p>Here is how your resume matches the selected job.</p>
+        </div>
+
+        <div class="score-card">
+
+            <p class="score-title">Your Resume Match Score</p>
+
+            <div class="score-circle" id="scoreCircle">
+                <div class="score-inner">
+                    <div id="score">0%</div>
+                    <span>Match Score</span>
+                </div>
+            </div>
+
+            <h3 id="scoreHeading">Analysis Complete</h3>
+            <p id="scoreMessage"></p>
+
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <span>✓</span>
+                <h2 id="matchedCount">0</h2>
+                <p>Matched Skills</p>
+            </div>
+
+            <div class="stat-card">
+                <span>✕</span>
+                <h2 id="missingCount">0</h2>
+                <p>Missing Skills</p>
+            </div>
+
+            <div class="stat-card">
+                <span>◎</span>
+                <h2 id="totalCount">0</h2>
+                <p>Required Skills</p>
+            </div>
+
+        </div>
+
+        <div class="result-grid">
+
+            <div class="result-card">
+                <h3>✓ Matched Skills</h3>
+                <p>Skills found in your resume.</p>
+                <div id="matchedSkills"></div>
+            </div>
+
+            <div class="result-card">
+                <h3>✕ Missing Skills</h3>
+                <p>Skills to consider developing.</p>
+                <div id="missingSkills"></div>
+            </div>
+
+        </div>
+
+        <div class="result-card detected-card">
+            <h3>Skills Detected in Your Resume</h3>
+            <p>These are the skills identified by our analyzer.</p>
+            <div id="resumeSkills"></div>
+        </div>
+
+        <div class="result-card recommendation-card">
+            <h3>✦ Improvement Recommendations</h3>
+            <div id="recommendations"></div>
+        </div>
+
+        <button id="downloadBtn" class="download-btn">
+            ↓ Download Analysis Report
+        </button>
+
+    </section>
+
+</main>
+
+<footer>
+    <div class="logo">Resume<span>AI.</span></div>
+    <p>Smart Resume Analysis | Built with Python & FastAPI</p>
+    <p>© 2026 ResumeAI. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
